@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>IELTS Vocabulary</title>
+
+
+<style>
+
+body{
+background:#f1f6ff;
+font-family:"Microsoft YaHei";
+text-align:center;
+position:relative;
+}
+
+
+.box{
+width:420px;
+margin:80px auto;
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 5px 20px #ccc;
+}
+
+
+h1{
+color:#3578e5;
+}
+
+
+.word{
+font-size:36px;
+font-weight:bold;
+margin:40px;
+}
+
+
+input{
+width:85%;
+padding:15px;
+font-size:20px;
+border-radius:10px;
+border:1px solid #aaa;
+}
+
+
+button{
+margin:10px;
+padding:12px 22px;
+font-size:18px;
+border:none;
+border-radius:10px;
+background:#3578e5;
+color:white;
+}
+
+
+.back{
+position:absolute;
+top:20px;
+left:20px;
+background:#777;
+}
+
+
+.skip{
+position:absolute;
+top:20px;
+right:20px;
+background:#f39c12;
+}
+
+
+.result{
+font-size:20px;
+margin:20px;
+}
+
+</style>
+
+</head>
+
+
+
+<body>
+
+
+<button class="back" onclick="previous()">
+⬅ 上一个
+</button>
+
+
+<button class="skip" onclick="skipWord()">
+⏭ 跳过
+</button>
+
+
+
+<div class="box">
+
+
+<h1>
+IELTS Vocabulary
+</h1>
+
+
+<div class="word" id="word">
+加载中...
+</div>
+
+
+<input id="input"
+placeholder="请输入英文">
+
+
+<br>
+
+
+<button onclick="check()">
+提交
+</button>
+
+
+<button onclick="showAnswer()">
+答案
+</button>
+
+
+<div class="result" id="result">
+</div>
+
+
+<button onclick="showEnglish()">
+👀 看英文
+</button>
+
+
+<p>
+正确：
+<span id="correct">0</span>
+
+&nbsp;&nbsp;
+
+错误：
+<span id="wrong">0</span>
+</p>
+
+
+</div>
+
+
+
+<script>
+
+
+let words=[
+
+
+["开明的","Open-minded"],
+
+["可接受的","Receivable"],
+
+["就业率","Employment rate"],
+
+["社会风气","Social ethos"],
+
+["辩论","Debate"],
+
+["受尊敬的","Revered"],
+
+["地位","Status"],
+
+["东方社会","Eastern societies"],
+
+["尊重","Esteem"],
+
+["文化遗产","Cultural heritage"],
+
+["丰富的","Abundant extensive"],
+
+["无价的、珍贵的","Invaluable|Precious"],
+
+["指导","Guidance"],
+
+["在危机期间","During a crisis"],
+
+["社会","Social"],
+
+["结构、框架","Structure|fabric"],
+
+["道德标准、道德准则","Ethical standards|moral codes"],
+
+["保留","Preserve"],
+
+["专业人士","Professionals"],
+
+["快节奏的","Fast-paced"],
+
+["快速发展的","Rapid-evolving"],
+
+["数字","Digital"],
+
+["时代、时期","Era|period"],
+
+["现状","Status quo"],
+
+["突破性的、突破","Groundbreaking|breakthrough"],
+
+["观点","Perspective"],
+
+["劳动力","Workforce"],
+
+["充当、作为","Serve as|act as"],
+
+["税收收入","Tax revenues"],
+
+["维持","Sustain"],
+
+["社会福利","Social welfare"],
+
+["独特的","Distinct"],
+
+["益处","Benefits"],
+
+["带来","Bring to"],
+
+["活力","Vitality"],
+
+["在……背景下","In the context of"],
+
+["不可或缺的","Indispensable"],
+
+["连续性","Continuity"],
+
+["全球的","Global"],
+
+["全球","Globe"],
+
+["社区","Community"],
+
+["潜力","Potential"],
+
+["象征","Symbolize"],
+
+["稀有的","Rare"],
+
+["领域","Field"],
+
+["判断力","Judgement"],
+
+["追随","Follow"],
+
+["培养","Cultivate"],
+
+["流传","Pass down"],
+
+["主要因为","Primarily because"],
+
+["受束缚","Be bound to"],
+
+["想法","Thoughts|ideas"],
+
+["明确的","Definite"],
+
+["关注","Focus"],
+
+["有助于","Be beneficial to|be good for"],
+
+["成绩","Grades"],
+
+["有限的","Finite"],
+
+["活力、能量","Vigor|energy"],
+
+["面试官","Interviewer"],
+
+["激烈的","Intense|furious"],
+
+["排队","Queue up"],
+
+["短缺","Shortage"],
+
+["负担","Burden"],
+
+["感冒","Have a cold"],
+
+["有优点","Possess advantages"],
+
+["传统美德","Traditional virtues"],
+
+["接受","Accept"],
+
+["缺乏经验的","Less-experienced"],
+
+["症状","Symptom"],
+
+["过敏","Allergy"],
+
+["开药","Prescribe medication|medicine"],
+
+["方法、方式、措施","Methods|way|measure"],
+
+["治愈率","Cure rate"],
+
+["风险","Risk"],
+
+["吸收","Take in"],
+
+["全面的","Well-rounded|thoroughly"],
+
+["发展","Development"],
+
+["健康","Health"],
+
+["有效的","Effective"],
+
+["学术生涯","Academic career"],
+
+["在校期间","During school"],
+
+["得到好成绩","Achieve excellent grades"],
+
+["深造","Further education"],
+
+["基础的","Foundational|basic"],
+
+["课程、学科","Curriculum|disciplines"],
+
+["兴趣","Interest"],
+
+["必修课","Compulsory courses|subjects"],
+
+["选修课","Elective courses|optional subjects"],
+
+["有限的（短语）","A finite amount of"],
+
+["大学生","Undergraduates|university students"],
+
+["专业","Specialization"],
+
+["奉献于","Devote to|dedicate to"]
+
+
+];let current = null;
+
+let history = [];
+
+let correct = 0;
+
+let wrong = 0;
+
+
+
+// 当前词熟练度
+let level = {};
+
+
+
+
+// =====================
+// 抽取单词
+// =====================
+
+function next(){
+
+
+let pool=[];
+
+
+
+words.forEach((w,index)=>{
+
+
+if(!level[index]){
+
+level[index]=0;
+
+}
+
+
+// 越不会出现次数越多
+
+let times = 6 - level[index];
+
+
+if(times < 1){
+
+times = 1;
+
+}
+
+
+
+for(let i=0;i<times;i++){
+
+pool.push(index);
+
+}
+
+
+});
+
+
+
+let randomIndex =
+pool[Math.floor(Math.random()*pool.length)];
+
+
+
+current=randomIndex;
+
+
+
+history.push(current);
+
+
+
+document.getElementById("word")
+.innerHTML=
+words[current][0];
+
+
+
+document.getElementById("input")
+.value="";
+
+
+document.getElementById("result")
+.innerHTML="";
+
+
+}
+
+
+
+// =====================
+// 上一个
+// =====================
+
+
+function previous(){
+
+
+if(history.length<=1){
+
+document.getElementById("result")
+.innerHTML=
+"没有上一个单词";
+
+return;
+
+}
+
+
+
+history.pop();
+
+
+
+current=
+history[history.length-1];
+
+
+
+document.getElementById("word")
+.innerHTML=
+words[current][0];
+
+
+document.getElementById("input")
+.value="";
+
+
+document.getElementById("result")
+.innerHTML="";
+
+
+}
+
+
+
+
+// =====================
+// 跳过
+// =====================
+
+
+function skipWord(){
+
+next();
+
+}
+
+
+
+// =====================
+// 答案检查
+// =====================
+
+
+function check(){
+
+
+let user =
+document.getElementById("input")
+.value
+.trim()
+.toLowerCase();
+
+
+
+let answers =
+words[current][1]
+.toLowerCase()
+.split("|");
+
+
+
+let correctAnswer=false;
+
+
+
+for(let a of answers){
+
+
+if(user===a.trim()){
+
+correctAnswer=true;
+
+}
+
+
+}
+
+
+
+
+
+if(correctAnswer){
+
+
+correct++;
+
+
+if(level[current]<5){
+
+level[current]++;
+
+}
+
+
+
+document.getElementById("result")
+.innerHTML=
+"✅ 正确！";
+
+
+}
+
+else{
+
+
+wrong++;
+
+
+level[current]=0;
+
+
+
+document.getElementById("result")
+.innerHTML=
+"❌ 错误<br>正确答案："
++
+words[current][1]
+.replaceAll("|"," / ");
+
+
+
+}
+
+
+
+document.getElementById("correct")
+.innerHTML=
+correct;
+
+
+
+document.getElementById("wrong")
+.innerHTML=
+wrong;
+
+
+
+setTimeout(next,1500);
+
+
+
+}
+
+
+
+
+
+// =====================
+// 查看答案
+// =====================
+
+
+function showAnswer(){
+
+
+document.getElementById("result")
+.innerHTML=
+"答案："
++
+words[current][1]
+.replaceAll("|"," / ");
+
+
+}
+
+
+
+
+
+// =====================
+// 底部看英文
+// =====================
+
+
+function showEnglish(){
+
+
+document.getElementById("result")
+.innerHTML=
+words[current][1]
+.replaceAll("|"," / ");
+
+
+}
+
+
+
+
+// =====================
+// 拼写接近提示
+// =====================
+
+
+function editDistance(a,b){
+
+
+let matrix=[];
+
+
+for(let i=0;i<=b.length;i++){
+
+matrix[i]=[i];
+
+}
+
+
+for(let j=0;j<=a.length;j++){
+
+matrix[0][j]=j;
+
+}
+
+
+for(let i=1;i<=b.length;i++){
+
+
+for(let j=1;j<=a.length;j++){
+
+
+if(b[i-1]===a[j-1]){
+
+
+matrix[i][j]=
+matrix[i-1][j-1];
+
+
+}
+
+else{
+
+
+matrix[i][j]=Math.min(
+
+matrix[i-1][j-1]+1,
+
+matrix[i][j-1]+1,
+
+matrix[i-1][j]+1
+
+);
+
+
+}
+
+
+}
+
+}
+
+
+return matrix[b.length][a.length];
+
+
+}
+
+
+
+
+
+// 初始化
+
+next();
+
+
+</script>
+
+
+</body>
+
+</html>
